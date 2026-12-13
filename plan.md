@@ -20,11 +20,11 @@ anche fuori casa tramite WireGuard. Cresce un modulo alla volta, man mano che ar
 
 ## Prossimo passo approvato
 
-**Chiudere la Fase 0** (restano pochi punti, vedi sotto), poi **Fase 1: scheletro modulare**.
+**Fase 1: scheletro modulare** (vedi sotto). Iniziare da struttura, registro dei moduli, protezione degli errori e login.
 
 ## Fasi
 
-### Fase 0: verifica specifiche ⏳ (quasi chiusa)
+### Fase 0: verifica specifiche ✅
 Verifiche fatte il 2026-12-13 via SSH; i risultati sono in `architecture.md` → "Ambiente".
 - [x] Versione di Python: **3.13.5** (non 3.12)
 - [x] Sistema: Raspbian 13 (trixie), **32 bit** (armv7l)
@@ -32,9 +32,9 @@ Verifiche fatte il 2026-12-13 via SSH; i risultati sono in `architecture.md` →
 - [x] Dash, pandas, plotly e numpy **funzionano** sul Pi (già installati in `~/Documents/CodiciBanca/miaenv`)
 - [x] piwheels già configurato in `/etc/pip.conf`
 - [x] Porta per la nuova app: **8060**
-- [ ] Capire chi ha lanciato `python3 -m http.server 8050` (da `/tmp/prova`, sembra una prova) e spegnerlo se non serve
-- [ ] Confermare che WireGuard è sul router (sul Raspberry non gira) e annotare l'indirizzo per arrivare al Pi
-- [ ] Misurare la RAM usata da una piccola app Dash di prova
+- [ ] *(rimandato, non blocca)* Capire chi ha lanciato `python3 -m http.server 8050` (da `/tmp/prova`, sembra una prova) e spegnerlo se non serve
+- [x] WireGuard gira **sul Raspberry** (indirizzo VPN `10.8.0.1`); in casa il Pi è `192.168.1.63`
+- [x] RAM di una mini app Dash: **36 MB** (senza pandas). Margine ampio
 - [x] Cartelle sul Raspberry: progetto in `~/home-app`, dati in `~/home-app-data`
 
 ### Fase 1: scheletro modulare
@@ -82,7 +82,7 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
 ## Registro delle sessioni
 Una riga per sessione, la più recente in alto: data, cosa si è fatto, cosa si è deciso.
 
-- **2026-12-13**: Fase 0 quasi chiusa: verificati sistema, Python, RAM, disco, porte, pacchetti. Scoperto che sulla 8050
+- **2026-12-13**: Fase 0 chiusa. WireGuard è sul Pi (10.8.0.1), mini app Dash a 36 MB di RAM. Prima: fase 0: verificati sistema, Python, RAM, disco, porte, pacchetti. Scoperto che sulla 8050
   gira solo un `http.server` di prova (non Dash) e che gli script di borsa girano via cron.
 - **2026-12-13**: Brainstorming iniziale. Definiti obiettivi, principi e fasi. Creati `plan.md`, `architecture.md`
   e `prompt-settimanale.md`. Prossimo passo: Fase 0.

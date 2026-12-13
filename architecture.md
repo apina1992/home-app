@@ -21,7 +21,9 @@ Verificato il 2026-12-13 sul Raspberry.
 | Framework | Dash (con Dash Pages) |
 | Database | SQLite, un file per modulo |
 | Porta | **8060** |
-| Accesso remoto | WireGuard (sul router, da confermare) |
+| Indirizzi del Pi | `192.168.1.63` in casa, `10.8.0.1` dalla VPN |
+| Accesso remoto | WireGuard **sul Raspberry** (rete VPN `10.8.0.x`) |
+| RAM di Dash | mini app Dash: 36 MB (misurato); con pandas e dati prevedere 100–150 MB |
 | Avvio | servizio systemd |
 | Deploy | `git pull` sul Raspberry, poi riavvio del servizio |
 | Backup dati | Google Drive (già attivo) |
@@ -100,6 +102,14 @@ L'obiettivo è che se un modulo si rompe, il resto dell'app continui a funzionar
    separato (servizio systemd a parte). Scrive i risultati nel database del modulo e l'app li legge soltanto.
    Se un worker si blocca, l'app non ne risente.
 5. **Pagina Stato moduli**: elenca i moduli, quelli in errore e l'ultimo errore di ciascuno.
+
+## Sicurezza di rete
+
+- Dall'esterno si entra **solo** tramite WireGuard. Nessuna porta dell'app va aperta sul router.
+- Il Pi ha anche un indirizzo **IPv6 pubblico**: l'app deve ascoltare solo su IPv4 (`0.0.0.0`), mai su `::`,
+  per non rischiare di essere raggiungibile da internet se il firewall IPv6 del router lascia passare.
+- In casa l'app è raggiungibile da tutti quelli sul Wi-Fi, quindi il login è obbligatorio.
+- Indirizzi: `http://192.168.1.63:8060` in casa, `http://10.8.0.1:8060` dalla VPN.
 
 ## Login
 

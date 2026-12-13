@@ -19,7 +19,8 @@ e qual è il "Prossimo passo approvato".
 **3. Sviluppa il prossimo passo approvato**, se è chiaro e abbastanza piccolo per una sessione:
 - crea un branch nuovo e lavora solo su quel passo;
 - rispetta `architecture.md`: moduli indipendenti, protezione degli errori, nessun import tra moduli,
-  dati fuori dal repository, dipendenze leggere e disponibili per ARMv7 (Raspberry Pi 2, 32 bit, 1 GB di RAM);
+  dati fuori dal repository, dipendenze leggere e disponibili per ARMv7 (Raspberry Pi 2, 32 bit, 920 MB di RAM). Il Pi è dedicato all'app,
+  ma niente deve richiedere più RAM o disco di quanti ce ne siano: stima sempre il consumo prima di aggiungere qualcosa;
 - interfaccia in italiano, mobile first, tema scuro;
 - prova che l'app parta e che il modulo funzioni, per quanto si può fare senza il Raspberry;
 - aggiorna `plan.md` (spunte, registro, nuovo prossimo passo proposto) e, se la struttura è cambiata,

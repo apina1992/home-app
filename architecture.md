@@ -124,6 +124,15 @@ Implementazione proposta: `dash-auth` (Basic Auth), da installare e provare in F
 - Home con un link (card) per ogni modulo attivo, generati in automatico dal registro.
 - Testi in italiano.
 
+## Uso del Raspberry
+
+Il Raspberry è **dedicato** a questo progetto: tutta la RAM, la CPU e il disco sono per l'app e per ciò che le è collegato
+(worker, sensori, script di borsa che entreranno nell'app). Allo stesso tempo, i suoi limiti sono **rigidi**:
+non si aggiunge nulla che richieda più RAM o disco di quanti ce ne siano. Prima di ogni nuova dipendenza o servizio
+va stimato quanto consuma, e se non ci sta si cerca un'alternativa più leggera.
+
+Riferimento: 920 MB di RAM, circa 590 MB disponibili a dicembre 2026; 7,1 GB liberi su disco.
+
 ## Vincoli dovuti al Pi 2
 
 - Un solo processo per l'app web, pochi thread.

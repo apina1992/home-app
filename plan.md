@@ -13,7 +13,8 @@ anche fuori casa tramite WireGuard. Cresce un modulo alla volta, man mano che ar
 
 - **Una cosa alla volta**: ogni sessione chiude un passo piccolo e funzionante.
 - **Moduli indipendenti**: se un modulo si rompe, il resto dell'app continua a funzionare.
-- **Leggero**: deve girare bene su un Raspberry Pi 2 (1 GB di RAM, 32 bit).
+- **Raspberry dedicato, ma con limiti rigidi**: le risorse del Pi sono tutte per l'app e ciò che le è collegato,
+  ma niente che richieda più RAM o disco di quanti ce ne siano (Pi 2: 920 MB di RAM, 32 bit).
 - **Mobile first**: pensata per telefono e tablet.
 - **Interfaccia in italiano**, con qualche termine inglese dove è naturale (es. "Home").
 - **I dati restano sul Raspberry**: mai su GitHub.
@@ -70,6 +71,9 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
   bisogna capire se il Pi 2 basta (integrazione diretta in Python) o se serve un Raspberry più nuovo.
 - **Calendario**: locale o sincronizzato?
 - **Backup**: già gestito su Google Drive. Verificare che includa la cartella dei dati dell'app.
+
+- **Liberare risorse**: sul Pi girano anche desktop remoto (RDP, porta 3389) e forse un desktop grafico, che occupano RAM.
+  Se non servono più, spegnerli lascia più spazio all'app. Da decidere insieme, senza fretta.
 
 ## Dispositivi e hardware
 | Cosa | Stato | Note |

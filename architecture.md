@@ -3,21 +3,41 @@
 > Descrive **com'è fatta** l'app. Va letto insieme a `plan.md` prima di toccare il codice,
 > e aggiornato ogni volta che la struttura cambia. Se codice e documento non coincidono, va corretto il documento.
 >
-> **Stato: bozza.** Sarà confermata o corretta alla fine della Fase 0, dopo la verifica del Raspberry.
+> **Stato:** ambiente verificato (Fase 0); la struttura del codice sarà confermata con la Fase 1.
 
 ## Ambiente
 
+Verificato il 2026-12-13 sul Raspberry.
+
 | Voce | Valore |
 |---|---|
-| Hardware | Raspberry Pi 2: ARMv7 a 32 bit, 1 GB di RAM |
-| Python | 3.12 (da verificare) |
+| Hardware | Raspberry Pi 2, armv7l (32 bit), 920 MB di RAM più 920 MB di swap |
+| Sistema | Raspbian GNU/Linux 13 (trixie) |
+| Disco | microSD da 14 GB (7,1 GB liberi a dicembre 2026) |
+| Python | 3.13.5 |
+| Pacchetti verificati sul Pi | dash 4.4.0, plotly 6.8.0, pandas 3.0.3, numpy 2.5.1, Flask 3.1.3 |
+| Indice pacchetti | piwheels (in `/etc/pip.conf`), con pacchetti già compilati per ARMv7 |
+| git | 2.47.3 |
 | Framework | Dash (con Dash Pages) |
 | Database | SQLite, un file per modulo |
-| Porta | 8060 (la 8050 è occupata dall'app delle analisi economiche) |
-| Accesso remoto | WireGuard verso la rete di casa |
+| Porta | **8060** |
+| Accesso remoto | WireGuard (sul router, da confermare) |
 | Avvio | servizio systemd |
 | Deploy | `git pull` sul Raspberry, poi riavvio del servizio |
 | Backup dati | Google Drive (già attivo) |
+| Percorsi sul Pi | codice in `~/home-app`, ambiente Python in `~/home-app/.venv`, dati in `~/home-app-data` |
+
+### Cos'altro gira sul Raspberry
+
+| Cosa | Dove | Note |
+|---|---|---|
+| SSH | porta 22 | |
+| Desktop remoto (RDP) | porta 3389 | |
+| rpcbind | porta 111 | servizio di sistema |
+| `python3 -m http.server 8050` | porta 8050, cartella `/tmp/prova` | sembra una prova lanciata a mano; da spegnere se non serve |
+| Script di borsa | `~/Documents/CodiciBanca`, ambiente `miaenv` | cron: `scarica_eod_twelvedata.py` alle 6, `report_borsa.py` alle 9, martedì–sabato |
+
+L'app ha un **ambiente Python suo** (`.venv`), separato da `miaenv`, così aggiornare l'una non rompe l'altra.
 
 ## Struttura delle cartelle
 
@@ -85,7 +105,7 @@ L'obiettivo è che se un modulo si rompe, il resto dell'app continui a funzionar
 
 Un solo utente e una password, uguali per tutti in casa, per tenere fuori chi usa il Wi-Fi di casa.
 Le credenziali stanno nel file `.env` sul Raspberry, mai su GitHub.
-Implementazione proposta: `dash-auth` (Basic Auth), da verificare in Fase 0.
+Implementazione proposta: `dash-auth` (Basic Auth), da installare e provare in Fase 1.
 
 ## Interfaccia
 

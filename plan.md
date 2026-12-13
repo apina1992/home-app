@@ -20,19 +20,22 @@ anche fuori casa tramite WireGuard. Cresce un modulo alla volta, man mano che ar
 
 ## Prossimo passo approvato
 
-**Fase 0: verifica delle specifiche del Raspberry** (vedi sotto). Nessun codice dell'app prima di averla chiusa.
+**Chiudere la Fase 0** (restano pochi punti, vedi sotto), poi **Fase 1: scheletro modulare**.
 
 ## Fasi
 
-### Fase 0: verifica specifiche ⏳
-Da fare sul Raspberry. Claude prepara uno script di controllo, Alessia lo lancia e incolla l'output.
-- [ ] Versione di Python (si pensa 3.12, da verificare)
-- [ ] Sistema operativo e architettura (`uname -a`, `/etc/os-release`): 32 o 64 bit
-- [ ] RAM libera e spazio su disco
-- [ ] Verificare che `dash`, `pandas` e `plotly` si installino (piwheels per ARMv7) e quanta RAM usano
-- [ ] Porta per la nuova app: **8060** proposta (la **8050** è già occupata dall'app delle analisi economiche)
-- [ ] Verificare che l'app sia raggiungibile via WireGuard dal telefono
-- [ ] Decidere dove sta il progetto sul Raspberry (es. `~/home-app`) e dove stanno i dati (es. `~/home-app-data`)
+### Fase 0: verifica specifiche ⏳ (quasi chiusa)
+Verifiche fatte il 2026-12-13 via SSH; i risultati sono in `architecture.md` → "Ambiente".
+- [x] Versione di Python: **3.13.5** (non 3.12)
+- [x] Sistema: Raspbian 13 (trixie), **32 bit** (armv7l)
+- [x] RAM: 920 MB (circa 590 MB disponibili) più 920 MB di swap; disco: SD da 14 GB, 7,1 GB liberi
+- [x] Dash, pandas, plotly e numpy **funzionano** sul Pi (già installati in `~/Documents/CodiciBanca/miaenv`)
+- [x] piwheels già configurato in `/etc/pip.conf`
+- [x] Porta per la nuova app: **8060**
+- [ ] Capire chi ha lanciato `python3 -m http.server 8050` (da `/tmp/prova`, sembra una prova) e spegnerlo se non serve
+- [ ] Confermare che WireGuard è sul router (sul Raspberry non gira) e annotare l'indirizzo per arrivare al Pi
+- [ ] Misurare la RAM usata da una piccola app Dash di prova
+- [x] Cartelle sul Raspberry: progetto in `~/home-app`, dati in `~/home-app-data`
 
 ### Fase 1: scheletro modulare
 - [ ] Struttura delle cartelle come da `architecture.md`
@@ -50,7 +53,8 @@ Da fare sul Raspberry. Claude prepara uno script di controllo, Alessia lo lancia
 - [ ] Rifinitura della home
 
 ### Backlog (ordine indicativo, da rivedere insieme)
-1. **Finanze personali**: migrare dentro l'app il programma che oggi gira sulla porta 8050
+1. **Finanze personali e borsa**: portare dentro l'app gli script di `~/Documents/CodiciBanca`
+   (`scarica_eod_twelvedata.py` alle 6, `report_borsa.py` alle 9, dal martedì al sabato, via cron, con l'ambiente `miaenv`)
 2. **Calendario**: impegni e date importanti. Da decidere: solo locale o sincronizzato (Google/iCloud)
 3. **Meteo e ambiente**: meteo da API e, quando arriva, un sensore di temperatura e umidità sul Raspberry
 4. **Consumi energetici**: quando ci sarà una presa smart o un contatore leggibile
@@ -70,7 +74,7 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
 ## Dispositivi e hardware
 | Cosa | Stato | Note |
 |---|---|---|
-| Raspberry Pi 2 | ✅ in uso | 1 GB RAM, 32 bit, SSH ok, WireGuard ok |
+| Raspberry Pi 2 | ✅ in uso | 920 MB RAM, 32 bit, Raspbian 13, Python 3.13.5, SSH ok |
 | Robot aspirapolvere | da definire | marca e modello da annotare |
 | Sensore temperatura/umidità | da comprare | |
 | Presa smart / contatore | da comprare | |
@@ -78,5 +82,7 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
 ## Registro delle sessioni
 Una riga per sessione, la più recente in alto: data, cosa si è fatto, cosa si è deciso.
 
+- **2026-12-13**: Fase 0 quasi chiusa: verificati sistema, Python, RAM, disco, porte, pacchetti. Scoperto che sulla 8050
+  gira solo un `http.server` di prova (non Dash) e che gli script di borsa girano via cron.
 - **2026-12-13**: Brainstorming iniziale. Definiti obiettivi, principi e fasi. Creati `plan.md`, `architecture.md`
   e `prompt-settimanale.md`. Prossimo passo: Fase 0.

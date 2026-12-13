@@ -16,7 +16,8 @@ per il passo di oggi. Se noti che documenti e codice non coincidono, segnalamelo
 Riassumi in poche righe: dove siamo, cosa è stato fatto l'ultima volta (dal registro in `plan.md`)
 e qual è il "Prossimo passo approvato".
 
-**3. Sviluppa il prossimo passo approvato**, se è chiaro e abbastanza piccolo per una sessione:
+**3. Sviluppa il prossimo passo approvato**: di solito è il prossimo "giorno" della roadmap in `plan.md`.
+Una sessione = un giorno. Se è chiaro:
 - crea un branch nuovo e lavora solo su quel passo;
 - rispetta `architecture.md`: moduli indipendenti, protezione degli errori, nessun import tra moduli,
   dati fuori dal repository, dipendenze leggere e disponibili per ARMv7 (Raspberry Pi 2, 32 bit, 920 MB di RAM). Il Pi è dedicato all'app,

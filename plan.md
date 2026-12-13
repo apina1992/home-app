@@ -21,7 +21,7 @@ anche fuori casa tramite WireGuard. Cresce un modulo alla volta, man mano che ar
 
 ## Prossimo passo approvato
 
-**Fase 1: scheletro modulare** (vedi sotto). Iniziare da struttura, registro dei moduli, protezione degli errori e login.
+**Giorno 1: scheletro e moduli isolati** (vedi "Roadmap a giorni").
 
 ## Fasi
 
@@ -38,24 +38,76 @@ Verifiche fatte il 2026-12-13 via SSH; i risultati sono in `architecture.md` →
 - [x] RAM di una mini app Dash: **36 MB** (senza pandas). Margine ampio
 - [x] Cartelle sul Raspberry: progetto in `~/home-app`, dati in `~/home-app-data`
 
-### Fase 1: scheletro modulare
-- [ ] Struttura delle cartelle come da `architecture.md`
-- [ ] Registro automatico dei moduli: la home crea i link da sola
-- [ ] Protezione degli errori per modulo ("modulo non disponibile" invece del crash)
-- [ ] Login unico (un utente e una password, in un file `.env` non versionato)
-- [ ] Modulo `_template` da copiare per i moduli nuovi
-- [ ] Primo modulo vero: **Stato sistema** (CPU, temperatura, RAM, disco, uptime)
-- [ ] Pagina **Stato moduli**: quali moduli funzionano e quali sono in errore
-- [ ] Servizio systemd e istruzioni di deploy (`git pull` più riavvio)
+## Roadmap a giorni
 
-### Fase 2: layout
-- [ ] Tema scuro moderno: nero e grigio, testo e linee bianche
-- [ ] Mobile first: navigazione comoda con il pollice, card, niente tabelle larghe
-- [ ] Rifinitura della home
+Un **giorno** = una sessione di lavoro (di solito quella del giovedì), che si chiude con una pull request funzionante.
+Si fa un giorno alla volta, nell'ordine. Ogni giorno termina con una prova sul Raspberry.
+
+### Parte A: l'app base (giorni 1–5)
+
+**Giorno 1: scheletro e moduli isolati** ⏳
+- [ ] Struttura delle cartelle come da `architecture.md`, `config.py`, `.env.example`, `requirements.txt` minimo
+- [ ] `app.py` con Dash Pages, in ascolto su `0.0.0.0:8060` (solo IPv4)
+- [ ] Registro automatico dei moduli: la home crea i link da sola leggendo `modules/`
+- [ ] Protezione degli errori su import, layout e callback (`core/safe.py`)
+- [ ] Modulo `_template` e un modulo di prova volutamente rotto, per dimostrare che il resto non si pianta
+- Prova: l'app parte in locale, la home mostra i moduli, quello rotto mostra "Modulo non disponibile"
+
+**Giorno 2: sul Raspberry, con login**
+- [ ] Login unico con `dash-auth` (utente e password nel `.env` sul Pi)
+- [ ] Ambiente Python dell'app (`~/home-app/.venv`), separato da `miaenv`
+- [ ] Servizio systemd `home-app` (riavvio automatico se si blocca, limite di memoria)
+- [ ] Script `deploy/aggiorna.sh`: `git pull`, installazione delle dipendenze, riavvio del servizio
+- [ ] Prima installazione sul Pi, guidata passo passo
+- Prova: dal telefono, con WireGuard acceso, `http://10.8.0.1:8060` chiede la password e mostra la home
+
+**Giorno 3: aspetto e navigazione mobile**
+- [ ] Tema scuro: nero e grigio, testo e linee bianche, stile moderno e minimale (solo CSS, niente librerie pesanti)
+- [ ] Home a card, menu comodo con il pollice, componenti comuni in `core/components.py`
+- [ ] Pagina **Stato moduli**: quali moduli sono attivi e quali in errore, con l'ultimo errore
+- Prova: sul telefono la home è leggibile e comoda senza zoom
+
+**Giorno 4: modulo "Stato sistema"**
+- [ ] CPU, temperatura, RAM, disco, uptime, letti direttamente dal sistema (`/proc`, `/sys`) senza nuove dipendenze
+- [ ] Stato dei servizi collegati: l'app, WireGuard, gli script di borsa (esito dell'ultima esecuzione)
+- [ ] Aggiornamento automatico ogni 30–60 secondi, non di più, per non pesare sul Pi
+- Prova: il modulo mostra i valori reali del Pi
+
+**Giorno 5: dati, log e manutenzione**
+- [ ] `core/db.py`: un database SQLite per modulo in `~/home-app-data/<modulo>/`, con le regole per creare e aggiornare le tabelle
+- [ ] Log con rotazione e dimensione massima, per non riempire la SD
+- [ ] Guida "Come creare un modulo nuovo" (nel README di `_template`)
+- [ ] Verificare che il backup su Google Drive includa `~/home-app-data`
+- [ ] Revisione: RAM usata dall'app, pulizia del codice, documenti allineati
+- Prova: la base è finita e stabile
+
+### Parte B: integrare l'app di economia (giorni 6–8)
+
+**Giorno 6: analisi e trasloco dei dati**
+- [ ] Portare nel repository il codice di `~/Documents/CodiciBanca` (senza dati e senza chiavi: la chiave Twelve Data va nel `.env`)
+- [ ] Capire cosa fanno `scarica_eod_twelvedata.py` e `report_borsa.py`, quali dataset usano e come si legge oggi il report
+- [ ] Modulo `economia` vuoto; lo scaricamento dei dati diventa un worker in `workers/` con i dati in `~/home-app-data/economia/`
+- Prova: i dati si scaricano nella nuova posizione, in parallelo al sistema vecchio
+
+**Giorno 7: il report dentro l'app**
+- [ ] Le pagine del report di borsa nel modulo `economia`, con grafici leggeri adatti al telefono
+- [ ] Stesse informazioni della versione vecchia, da confrontare fianco a fianco
+- Prova: il modulo mostra gli stessi risultati del report vecchio
+
+**Giorno 8: miglioramenti e spegnimento del vecchio**
+- [ ] Miglioramenti decisi insieme dopo qualche giorno di uso
+- [ ] Spegnere la versione vecchia: togliere le righe da `crontab`, fermare `http.server`, archiviare `~/Documents/CodiciBanca`
+- [ ] Verificare la RAM liberata e aggiornare i documenti
+- Prova: tutto passa dalla nuova app, niente gira più dal sistema vecchio
+
+### Parte C: cose nuove e più complesse (dal giorno 9)
+Si sceglie insieme dal backlog qui sotto, un modulo alla volta, quando servono o quando arriva l'hardware.
 
 ### Backlog (ordine indicativo, da rivedere insieme)
-1. **Finanze personali e borsa**: portare dentro l'app gli script di `~/Documents/CodiciBanca`
-   (`scarica_eod_twelvedata.py` alle 6, `report_borsa.py` alle 9, dal martedì al sabato, via cron, con l'ambiente `miaenv`)
+Già in roadmap: **economia e borsa** (giorni 6–8). Script oggi in `~/Documents/CodiciBanca`:
+`scarica_eod_twelvedata.py` alle 6 e `report_borsa.py` alle 9, dal martedì al sabato, via cron, con l'ambiente `miaenv`.
+
+1. **Finanze personali**: spese e entrate, import del CSV della banca, categorie e grafici
 2. **Calendario**: impegni e date importanti. Da decidere: solo locale o sincronizzato (Google/iCloud)
 3. **Meteo e ambiente**: meteo da API e, quando arriva, un sensore di temperatura e umidità sul Raspberry
 4. **Consumi energetici**: quando ci sarà una presa smart o un contatore leggibile
@@ -70,6 +122,7 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
 - **Robot e Home Assistant**: Home Assistant non supporta più i sistemi a 32 bit. Quando si arriva a questo step
   bisogna capire se il Pi 2 basta (integrazione diretta in Python) o se serve un Raspberry più nuovo.
 - **Calendario**: locale o sincronizzato?
+- **Report di borsa vecchio**: come lo si guarda oggi (file HTML, email, altro)? Da chiarire al giorno 6.
 - **Backup**: già gestito su Google Drive. Verificare che includa la cartella dei dati dell'app.
 
 - **Liberare risorse**: sul Pi girano anche desktop remoto (RDP, porta 3389) e forse un desktop grafico, che occupano RAM.
@@ -85,6 +138,8 @@ Ogni modulo avrà il suo dataset, progettato in base allo scopo quando lo si aff
 
 ## Registro delle sessioni
 Una riga per sessione, la più recente in alto: data, cosa si è fatto, cosa si è deciso.
+
+- **2026-12-13**: Definita la roadmap: giorni 1–5 app base, giorni 6–8 integrazione dell'app di economia, poi cose nuove.
 
 - **2026-12-13**: Fase 0 chiusa. WireGuard è sul Pi (10.8.0.1), mini app Dash a 36 MB di RAM. Prima: fase 0: verificati sistema, Python, RAM, disco, porte, pacchetti. Scoperto che sulla 8050
   gira solo un `http.server` di prova (non Dash) e che gli script di borsa girano via cron.

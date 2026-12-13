@@ -32,7 +32,7 @@ Da fare sul Raspberry. Claude prepara uno script di controllo, Alessia lo lancia
 - [ ] Verificare che `dash`, `pandas` e `plotly` si installino (piwheels per ARMv7) e quanta RAM usano
 - [ ] Porta per la nuova app: **8060** proposta (la **8050** è già occupata dall'app delle analisi economiche)
 - [ ] Verificare che l'app sia raggiungibile via WireGuard dal telefono
-- [ ] Decidere dove sta il progetto sul Raspberry (es. `~/home-hub`) e dove stanno i dati (es. `~/home-hub-data`)
+- [ ] Decidere dove sta il progetto sul Raspberry (es. `~/home-app`) e dove stanno i dati (es. `~/home-app-data`)
 
 ### Fase 1: scheletro modulare
 - [ ] Struttura delle cartelle come da `architecture.md`

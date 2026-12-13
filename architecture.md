@@ -22,7 +22,7 @@
 ## Struttura delle cartelle
 
 ```
-home-hub/
+home-app/
 ├── app.py               # punto di avvio: crea l'app, carica i moduli, applica il login
 ├── config.py            # impostazioni: porta, percorsi, lettura del file .env
 ├── core/                # parti comuni a tutti i moduli
@@ -49,7 +49,7 @@ home-hub/
 └── prompt-settimanale.md
 ```
 
-I dati **non** stanno nel repository, ma in una cartella separata sul Raspberry (es. `~/home-hub-data/<modulo>/`),
+I dati **non** stanno nel repository, ma in una cartella separata sul Raspberry (es. `~/home-app-data/<modulo>/`),
 il cui percorso è definito in `.env`.
 
 ## Il contratto di un modulo

@@ -21,7 +21,7 @@ Si usa da telefono e tablet, anche da fuori con WireGuard. Cresce un pezzo alla 
 
 **App base**
 1. **Home e prima sottoapp** ✅: `app.py` e `raspberry/` (temperatura, memoria, disco).
-2. **Sul Raspberry** ⏳: avvio automatico (`installa.sh`) e aggiornamento da zip (`aggiorna.sh`) pronti, da provare sul Pi.
+2. **Sul Raspberry** ✅: servizio sempre acceso (`installa.sh`), aggiornamento da zip (`aggiorna.sh`, ancora da usare la prima volta sul Pi).
 3. **Dati**: come una sottoapp salva i suoi dati, e il backup fuori dalla SD.
 4. **Sottoapp in arrivo**: cose della casa, Lavoro Futuro, Analisi Mercato.
 5. **Aspetto** ✅: tema scuro con sfondi, pensato per il telefono.
@@ -58,3 +58,4 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 - **2026-12-24**: L'app gira sul Raspberry. Nuovo aspetto con box e sfondi, statistiche complete nella sottoapp Raspberry.
 - **2026-12-24**: Vista telefono (predefinita) e vista PC, con un pulsante per passare dall'una all'altra.
 - **2026-12-24**: Pronti avvio automatico e aggiornamento con un comando.
+- **2026-12-24**: v6 installata sul Raspberry, servizio attivo. Lo zip si scarica subito con `rclone copy -P "drive:Raspberry/NOME.zip" ~`.

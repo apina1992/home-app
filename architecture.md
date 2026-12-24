@@ -40,7 +40,9 @@ Se qualcosa non va, si torna a `~/home-app-vecchia`. I dati sono in `~/home-app-
 home-app/
 ├── plan.md, architecture.md, prompt-settimanale.md
 ├── app.py            # apre la porta, mostra la home, carica le sottoapp
-├── static/stile.css  # aspetto comune
+├── static/
+│   ├── stile.css     # aspetto comune
+│   └── sfondi/       # immagini di testata
 └── raspberry/        # una sottoapp
     └── pagina.py
 ```
@@ -49,7 +51,7 @@ home-app/
 Una sottoapp è una cartella con un file `pagina.py`, che contiene:
 - `TITOLO`: il nome mostrato nella home;
 - `bp`: un Blueprint di Flask con le sue pagine, raggiungibili su `/<cartella>/`;
-- `riassunto()`, facoltativa: una riga di testo da mostrare nella home.
+- `riassunto()`, facoltativa: una riga di testo da mostrare nel suo box.
 
 Regole:
 - Per aggiungerla o toglierla basta la cartella, poi si riavvia l'app.
@@ -59,5 +61,17 @@ Regole:
 - `riassunto()` deve essere veloce: chi scarica dati da internet lo fa con uno script lanciato da cron.
 - Limite: girano tutte nello stesso programma, quindi una che esaurisce la memoria può fermare anche le altre.
 
+## Aspetto
+- Si progetta **sempre prima per il telefono**: si controlla a 320 e 390 pixel di larghezza.
+- Tema scuro con accento giallo: colori e classi comuni in `static/stile.css`.
+- Ogni pagina ha una `<header class="testata">` e sceglie l'immagine con `--sfondo`.
+
+| Sfondo | Uso |
+|---|---|
+| `home.jpg` | home (tenuto solo il quadro più in alto) |
+| `casa.jpg` | cose della casa |
+| `neutro-1.jpg` | Raspberry, Lavoro Futuro |
+| `neutro-2.jpg` | Analisi Mercato |
+
 ## Sottoapp presenti
-- `raspberry`: temperatura, memoria e disco.
+- `raspberry`: stato generale, memoria, disco, temperatura, processore, tempo di accensione.

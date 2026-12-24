@@ -3,7 +3,7 @@
 Una sottoapp è una cartella accanto a questo file con dentro `pagina.py`, che contiene:
   TITOLO       il nome mostrato nella home
   bp           un Blueprint di Flask con le sue pagine
-  riassunto()  facoltativa: una riga di testo da mostrare nella home
+  riassunto()  facoltativa: una riga di testo da mostrare nel suo box
 """
 import importlib.util
 import sys
@@ -20,18 +20,25 @@ MESI = ("gennaio febbraio marzo aprile maggio giugno luglio agosto "
 HOME = """<!doctype html>
 <html lang="it">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161616">
 <title>Casa</title>
 <link rel="stylesheet" href="/static/stile.css">
-<h1>Benvenuti a casa</h1>
-<p>{{ oggi }}</p>
+<header class="testata" style="--sfondo: url(/static/sfondi/home.jpg)">
+  <h1>Benvenuti a casa</h1>
+  <p>{{ oggi }}</p>
+</header>
+<main class="griglia">
 {% for b in blocchi %}
   {% if b.link %}
-  <a class="blocco" href="{{ b.link }}"><strong>{{ b.titolo }}</strong><span>{{ b.testo }}</span></a>
+  <a class="box" href="{{ b.link }}"><strong>{{ b.titolo }}</strong><span>{{ b.testo }}</span></a>
   {% else %}
-  <div class="blocco rotto"><strong>{{ b.titolo }}</strong><span>{{ b.testo }}</span></div>
+  <div class="box rotto"><strong>{{ b.titolo }}</strong><span>{{ b.testo }}</span></div>
   {% endif %}
+{% else %}
+  <p class="vuoto">Non c'è ancora nessuna sottoapp.</p>
 {% endfor %}
+</main>
 </html>"""
 
 app = Flask(__name__)
@@ -82,8 +89,11 @@ def home():
 
 @app.errorhandler(500)
 def errore(_):
-    return ('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/static/stile.css">'
-            '<h1>Questa pagina ha un problema</h1><p><a href="/">Torna alla home</a></p>'), 500
+    return ('<!doctype html><html lang="it"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Errore</title><link rel="stylesheet" href="/static/stile.css">'
+            '<header class="testata"><a class="indietro" href="/">← Home</a>'
+            '<h1>Questa pagina ha un problema</h1></header></html>'), 500
 
 
 if __name__ == "__main__":

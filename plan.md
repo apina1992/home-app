@@ -21,10 +21,10 @@ Si usa da telefono e tablet, anche da fuori con WireGuard. Cresce un pezzo alla 
 
 **App base**
 1. **Home e prima sottoapp** ✅: `app.py` e `raspberry/` (temperatura, memoria, disco).
-2. **Sul Raspberry** ⏳: prova dal telefono, avvio automatico. Si aggiorna con uno zip (vedi `architecture.md`).
+2. **Sul Raspberry** ⏳: prova dal telefono fatta, manca l'avvio automatico. Si aggiorna con uno zip (vedi `architecture.md`).
 3. **Dati**: come una sottoapp salva i suoi dati, e il backup fuori dalla SD.
-4. **Impegni della famiglia**.
-5. **Aspetto**: si rifinisce quando ci sono i contenuti.
+4. **Sottoapp in arrivo**: cose della casa, Lavoro Futuro, Analisi Mercato.
+5. **Aspetto** ✅: tema scuro con sfondi, pensato per il telefono.
 
 **App di economia**
 
@@ -55,3 +55,4 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 - **2026-12-13**: Brainstorming, verifica del Raspberry (Fase 0 chiusa), roadmap semplificata.
 - **2026-12-24**: Si passa da Dash a Flask, senza login. Create la home e la sottoapp Raspberry.
 - **2026-12-24**: Il Raspberry non si collega a Git: i rilasci si fanno con uno zip.
+- **2026-12-24**: L'app gira sul Raspberry. Nuovo aspetto con box e sfondi, statistiche complete nella sottoapp Raspberry.

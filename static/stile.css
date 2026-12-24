@@ -1,32 +1,33 @@
-/* Aspetto comune. Si progetta prima per il telefono, poi per schermi più larghi. */
+/* Aspetto comune. La vista telefono è quella predefinita; la vista PC (classe "pc",
+   messa da vista.js) è in fondo al file. */
 :root {
   color-scheme: dark;
   --fondo: #161616; --box: #2a2a2a; --bordo: #434343;
   --testo: #f2f1ec; --tenue: #b5b4ac; --giallo: #f5cb2b; --rosso: #ff7a66;
+  --larghezza: 30rem; /* colonna della vista telefono, quando si apre da un PC */
 }
 * { box-sizing: border-box; }
 html { background: var(--fondo); -webkit-text-size-adjust: 100%; }
-body { margin: 0 auto; max-width: 56rem; color: var(--testo); font: 1.0625rem/1.45 system-ui, sans-serif;
-       padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+body { position: relative; margin: 0 auto; max-width: var(--larghezza); color: var(--testo);
+       font: 1.0625rem/1.45 system-ui, sans-serif; padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
 a { color: inherit; }
 
-/* Lo sfondo è fermo: la pagina gli scorre sopra. Sul telefono l'inquadratura si vede
-   sempre tutta, adattata allo schermo; su schermi larghi si usa l'immagine intera. */
-.sfondo { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none;
+/* Lo sfondo è fermo: la pagina gli scorre sopra. L'inquadratura si vede sempre tutta. */
+.sfondo { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: -1; pointer-events: none;
+          width: min(100%, var(--larghezza)); height: 100vh; height: 100lvh;
           background: url(sfondi/pagine-telefono.jpg) center / 100% 100% no-repeat var(--fondo); }
-@media (min-aspect-ratio: 3/4) {
-  .sfondo { background: url(sfondi/pagine.jpg) right center / cover no-repeat var(--fondo); }
-}
 /* Solo nella home: immagine in alto, ben in vista, che sfuma nel fondo scuro. */
-.sfondo.alto { background: linear-gradient(to bottom, transparent 55%, var(--fondo)) top / 100% 27rem no-repeat,
-                           var(--sfondo) var(--taglio) top / auto 27rem no-repeat, var(--fondo); }
-.testata { padding: calc(.75rem + env(safe-area-inset-top)) 1.25rem 1.5rem; }
+.home .sfondo { background: linear-gradient(to bottom, transparent 55%, var(--fondo)) top / 100% 27rem no-repeat,
+                            url(sfondi/home.jpg) 84% top / auto 27rem no-repeat, var(--fondo); }
+
+.testata { padding: calc(.75rem + env(safe-area-inset-top)) 1.25rem 1.5rem; text-shadow: 0 1px 6px #000a; }
 .home .testata { padding-top: 22rem; }
 .testata h1 { margin: .5rem 0 0; font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; }
 .testata p { margin: .5rem 0 0; }
-.testata { text-shadow: 0 1px 6px #000a; }
-.indietro { align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem;
-            padding-right: 1rem; text-decoration: none; }
+.indietro { display: inline-flex; align-items: center; min-height: 2.75rem; padding-right: 1rem; text-decoration: none; }
+.vista { position: absolute; z-index: 1; top: calc(.75rem + env(safe-area-inset-top)); right: 1rem;
+         min-height: 2.75rem; padding: 0 1rem; font: inherit; font-size: .9375rem; color: var(--testo);
+         background: #161616cc; border: 1px solid #ffffff40; border-radius: .375rem; cursor: pointer; }
 
 /* Box: sempre uno per riga. */
 .griglia { display: grid; gap: .75rem; padding: 0 1rem; }
@@ -36,13 +37,25 @@ a { color: inherit; }
 .box strong { font-size: 1.1875rem; line-height: 1.2; }
 .box span { color: var(--tenue); font-size: .9375rem; }
 a.box { border-left: 3px solid var(--giallo); }
-a.box:active { background: #363636; }
-a:focus-visible { outline: 2px solid var(--giallo); outline-offset: 2px; }
-.rotto { border-style: dashed; background: none; }
-.vuoto { padding: 0 1.25rem; color: var(--tenue); }
+a.box:hover, a.box:active { background: #363636; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--giallo); outline-offset: 2px; }
+.rotto { border-style: dashed; background: #161616cc; }
+.vuoto { padding: 0 .25rem; color: var(--tenue); }
 
-@media (min-width: 40rem) {
-  .testata h1 { font-size: 2.75rem; }
-  .sfondo.alto { background: linear-gradient(to bottom, transparent 40%, var(--fondo)) top / 100% 36rem no-repeat,
-                             var(--sfondo) center top / cover no-repeat, var(--fondo); }
+/* Vista PC: immagini orizzontali a tutto schermo. */
+.pc body { max-width: 60rem; }
+.pc .sfondo { width: 100%; background: url(sfondi/pagine.jpg) right center / cover no-repeat var(--fondo); }
+.pc .testata h1 { font-size: 2.75rem; }
+.pc .vista { position: fixed; right: 1.5rem; }
+/* Nella home i contenuti stanno a sinistra, sulla parte scura: il quadro resta sempre in vista. */
+.pc .home { max-width: none; margin: 0; padding-left: 3vw; width: 43vw; }
+.pc .home .sfondo { background: url(sfondi/home.jpg) right center / cover no-repeat var(--fondo); }
+.pc .home .testata { padding-top: 22vh; }
+/* Vista PC su uno schermo in verticale: immagine intera in alto, sfumata in basso. */
+@media (max-aspect-ratio: 1/1) {
+  .pc .sfondo, .pc .home .sfondo {
+    background: linear-gradient(to bottom, transparent 65%, var(--fondo)) top / 100% 56.25vw no-repeat,
+                var(--orizzontale, url(sfondi/pagine.jpg)) top / 100% auto no-repeat, var(--fondo); }
+  .pc .home .sfondo { --orizzontale: url(sfondi/home.jpg); }
+  .pc .home .testata { padding-top: 6rem; }
 }

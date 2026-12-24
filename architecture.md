@@ -42,6 +42,7 @@ home-app/
 ├── app.py            # apre la porta, mostra la home, carica le sottoapp
 ├── static/
 │   ├── stile.css     # aspetto comune
+│   ├── vista.js      # pulsante vista telefono / vista PC
 │   └── sfondi/       # immagini di testata
 └── raspberry/        # una sottoapp
     └── pagina.py
@@ -64,14 +65,16 @@ Regole:
 ## Aspetto
 - Si progetta **sempre prima per il telefono**: si controlla a 320 e 390 pixel di larghezza.
 - Tema scuro con accento giallo: colori e classi comuni in `static/stile.css`.
+- Due viste: telefono (predefinita, anche su PC) e PC. Il pulsante in alto a destra le scambia e la scelta resta sul dispositivo.
+  Ogni pagina lo ottiene con `<script src="/static/vista.js"></script>` dopo il foglio di stile.
 - Nella home l'immagine è ferma in alto e i box, **uno per riga**, le scorrono sopra.
 - Le altre pagine iniziano con `<div class="sfondo"></div>`: sfondo fermo a tutto schermo, uguale per tutte.
 
 | Sfondo in `static/sfondi/` | Uso |
 |---|---|
-| `home.jpg` | home (tenuto solo il quadro più in alto) |
-| `pagine-telefono.jpg` | tutte le altre pagine, sul telefono |
-| `pagine.jpg` | tutte le altre pagine, su schermi larghi |
+| `home.jpg` | home, in entrambe le viste (tenuto solo il quadro più in alto) |
+| `pagine-telefono.jpg` | tutte le altre pagine, vista telefono |
+| `pagine.jpg` | tutte le altre pagine, vista PC |
 | `casa.jpg`, `neutro-2.jpg` | di riserva |
 
 ## Sottoapp presenti

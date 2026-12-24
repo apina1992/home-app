@@ -20,6 +20,7 @@ PAGINA = """<!doctype html>
 <meta http-equiv="refresh" content="30">
 <title>Raspberry</title>
 <link rel="stylesheet" href="/static/stile.css">
+<script src="/static/vista.js"></script>
 <style>
   .misure { padding: 0 1rem; display: grid; gap: .625rem; }
   .misura { padding: .75rem 1rem; background: #161616a6; border: 1px solid #ffffff1f; border-radius: .375rem; }

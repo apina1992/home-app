@@ -24,8 +24,9 @@ HOME = """<!doctype html>
 <meta name="theme-color" content="#161616">
 <title>Casa</title>
 <link rel="stylesheet" href="/static/stile.css">
+<script src="/static/vista.js"></script>
 <body class="home">
-<div class="sfondo alto" style="--sfondo: url(/static/sfondi/home.jpg); --taglio: 84%"></div>
+<div class="sfondo"></div>
 <header class="testata">
   <h1>Benvenuti a casa</h1>
   <p>{{ oggi }}</p>
@@ -42,9 +43,12 @@ HOME = """<!doctype html>
 {% endfor %}
 </main>
 <script>
-  // Il titolo svanisce scorrendo, così non copre il quadro.
+  // Il titolo svanisce scorrendo, così non copre il quadro (nella vista PC è di lato).
   const testata = document.querySelector(".testata");
-  addEventListener("scroll", () => { testata.style.opacity = Math.max(0, 1 - scrollY / 90); }, { passive: true });
+  addEventListener("scroll", () => { 
+    const pc = document.documentElement.classList.contains("pc");
+    testata.style.opacity = pc ? 1 : Math.max(0, 1 - scrollY / 90);
+  }, { passive: true });
 </script>
 </html>"""
 
@@ -98,7 +102,7 @@ def home():
 def errore(_):
     return ('<!doctype html><html lang="it"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>Errore</title><link rel="stylesheet" href="/static/stile.css">'
+            '<title>Errore</title><link rel="stylesheet" href="/static/stile.css"><script src="/static/vista.js"></script>'
             '<div class="sfondo"></div><header class="testata"><a class="indietro" href="/">← Home</a>'
             '<h1>Questa pagina ha un problema</h1></header></html>'), 500
 

@@ -56,3 +56,4 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 - **2026-12-24**: Si passa da Dash a Flask, senza login. Create la home e la sottoapp Raspberry.
 - **2026-12-24**: Il Raspberry non si collega a Git: i rilasci si fanno con uno zip.
 - **2026-12-24**: L'app gira sul Raspberry. Nuovo aspetto con box e sfondi, statistiche complete nella sottoapp Raspberry.
+- **2026-12-24**: Vista telefono (predefinita) e vista PC, con un pulsante per passare dall'una all'altra.

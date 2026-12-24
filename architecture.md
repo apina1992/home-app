@@ -18,7 +18,8 @@ un `http.server` di prova sulla 8050.
 ## L'app
 - Flask, porta **8060**, in ascolto solo su IPv4 (`0.0.0.0`).
 - Codice in `~/home-app`, dati in `~/home-app-data`.
-- Flask si installa con `sudo apt install python3-flask`. Si avvia con `python3 app.py`.
+- Flask si installa nell'ambiente Python già presente sul Pi (percorso da annotare qui) e l'app si avvia con il `python` di quell'ambiente.
+- L'ambiente deve stare **fuori** da `~/home-app`, perché a ogni rilascio quella cartella viene sostituita.
 - Nessun login: la apre chi è sul Wi-Fi di casa o nella VPN.
 - Da fuori si entra solo con WireGuard: l'app non va esposta sul router.
 
@@ -27,7 +28,7 @@ Il Raspberry non è collegato a Git: si porta uno zip a mano.
 
 1. Dal repository, dopo il commit, si crea lo zip (senza gli MD):
    `git archive --format=zip --prefix=home-app/ -o home-app-AAAA-MM-GG.zip HEAD -- . ':!*.md' ':!.gitignore'`
-2. Si copia lo zip nella home del Raspberry e si ferma l'app.
+2. Si carica lo zip su Google Drive, in `ProgettiClaude/Home App`: il Drive è visibile dal Raspberry. Si copia nella home del Pi e si ferma l'app.
 3. Si elimina `~/home-app-vecchia` e si rinomina `~/home-app` in `~/home-app-vecchia`.
 4. Si scompatta: `python3 -m zipfile -e ~/home-app-AAAA-MM-GG.zip ~`, poi si riavvia l'app.
 

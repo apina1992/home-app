@@ -28,18 +28,23 @@ Il Raspberry non è collegato a Git: si porta uno zip a mano.
 
 1. Dal repository, dopo il commit, si crea lo zip (senza gli MD):
    `git archive --format=zip --prefix=home-app/ -o home-app-AAAA-MM-GG.zip HEAD -- . ':!*.md' ':!.gitignore'`
-2. Si carica lo zip su Google Drive, nella cartella `Raspberry`: il Drive è visibile dal Raspberry. Si copia nella home del Pi e si ferma l'app.
-3. Si elimina `~/home-app-vecchia` e si rinomina `~/home-app` in `~/home-app-vecchia`.
-4. Si scompatta: `python3 -m zipfile -e ~/home-app-AAAA-MM-GG.zip ~`, poi si riavvia l'app.
+2. Si carica lo zip su Google Drive, nella cartella `Raspberry`: il Drive è visibile dal Raspberry. Si copia nella home del Pi.
+3. `bash ~/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip`
 
-Non si scompatta sopra la versione precedente: le sottoapp tolte resterebbero lì.
-Se qualcosa non va, si torna a `~/home-app-vecchia`. I dati sono in `~/home-app-data` e non si toccano.
+`aggiorna.sh` mette la versione attuale in `~/home-app-vecchia`, installa la nuova e controlla che la home risponda;
+se non risponde, rimette quella di prima. I dati sono in `~/home-app-data` e non si toccano.
+
+La prima volta, con l'ambiente Python attivo: `bash ~/home-app/installa.sh`. Crea il servizio systemd `home-app`,
+che parte all'accensione e si riavvia da solo se l'app si ferma. Messaggi: `journalctl -u home-app -n 30`.
 
 ## Cartelle
 ```
 home-app/
 ├── plan.md, architecture.md, prompt-settimanale.md
 ├── app.py            # apre la porta, mostra la home, carica le sottoapp
+├── installa.sh       # avvio automatico, una volta sola
+├── aggiorna.sh       # installa un nuovo zip
+├── controlla.py      # verifica che la home risponda
 ├── static/
 │   ├── stile.css     # aspetto comune
 │   ├── vista.js      # pulsante vista telefono / vista PC

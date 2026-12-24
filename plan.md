@@ -15,13 +15,13 @@ Si usa da telefono e tablet, anche da fuori con WireGuard. Cresce un pezzo alla 
 - I dati restano sul Raspberry, mai su GitHub.
 
 ## Prossimo passo
-**Passo 2.**
+**Passo 4**: scegliere i contenuti della prima sottoapp in arrivo. Il passo 3 si fa quando una sottoapp avrà dati da salvare.
 
 ## Roadmap
 
 **App base**
 1. **Home e prima sottoapp** ✅: `app.py` e `raspberry/` (temperatura, memoria, disco).
-2. **Sul Raspberry** ⏳: prova dal telefono fatta, manca l'avvio automatico. Si aggiorna con uno zip (vedi `architecture.md`).
+2. **Sul Raspberry** ⏳: avvio automatico (`installa.sh`) e aggiornamento da zip (`aggiorna.sh`) pronti, da provare sul Pi.
 3. **Dati**: come una sottoapp salva i suoi dati, e il backup fuori dalla SD.
 4. **Sottoapp in arrivo**: cose della casa, Lavoro Futuro, Analisi Mercato.
 5. **Aspetto** ✅: tema scuro con sfondi, pensato per il telefono.
@@ -57,3 +57,4 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 - **2026-12-24**: Il Raspberry non si collega a Git: i rilasci si fanno con uno zip.
 - **2026-12-24**: L'app gira sul Raspberry. Nuovo aspetto con box e sfondi, statistiche complete nella sottoapp Raspberry.
 - **2026-12-24**: Vista telefono (predefinita) e vista PC, con un pulsante per passare dall'una all'altra.
+- **2026-12-24**: Pronti avvio automatico e aggiornamento con un comando.

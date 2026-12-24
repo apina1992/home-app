@@ -17,9 +17,9 @@ un `http.server` di prova sulla 8050.
 
 ## L'app
 - Flask, porta **8060**, in ascolto solo su IPv4 (`0.0.0.0`).
-- Codice in `~/home-app`, dati in `~/home-app-data`.
+- Codice in `~/Documents/home-app`, dati in `~/home-app-data`.
 - Flask si installa nell'ambiente Python già presente sul Pi (percorso da annotare qui) e l'app si avvia con il `python` di quell'ambiente.
-- L'ambiente deve stare **fuori** da `~/home-app`, perché a ogni rilascio quella cartella viene sostituita.
+- L'ambiente deve stare **fuori** da `~/Documents/home-app`, perché a ogni rilascio quella cartella viene sostituita.
 - Nessun login: la apre chi è sul Wi-Fi di casa o nella VPN.
 - Da fuori si entra solo con WireGuard: l'app non va esposta sul router.
 
@@ -29,12 +29,12 @@ Il Raspberry non è collegato a Git: si porta uno zip a mano.
 1. Dal repository, dopo il commit, si crea lo zip (senza gli MD):
    `git archive --format=zip --prefix=home-app/ -o home-app-AAAA-MM-GG.zip HEAD -- . ':!*.md' ':!.gitignore'`
 2. Si carica lo zip su Google Drive, nella cartella `Raspberry`: il Drive è visibile dal Raspberry. Si copia nella home del Pi.
-3. `bash ~/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip`
+3. `bash ~/Documents/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip`
 
-`aggiorna.sh` mette la versione attuale in `~/home-app-vecchia`, installa la nuova e controlla che la home risponda;
+`aggiorna.sh` mette la versione attuale in `~/Documents/home-app-vecchia`, installa la nuova e controlla che la home risponda;
 se non risponde, rimette quella di prima. I dati sono in `~/home-app-data` e non si toccano.
 
-La prima volta, con l'ambiente Python attivo: `bash ~/home-app/installa.sh`. Crea il servizio systemd `home-app`,
+La prima volta, con l'ambiente Python attivo: `bash ~/Documents/home-app/installa.sh`. Crea il servizio systemd `home-app`,
 che parte all'accensione e si riavvia da solo se l'app si ferma. Messaggi: `journalctl -u home-app -n 30`.
 
 ## Cartelle

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Aggiorna la Home App da uno zip. Se la versione nuova non parte, rimette quella di prima.
-#   bash ~/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip
+#   bash ~/Documents/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip
 set -euo pipefail
 
 ATTESA="${ATTESA:-60}"  # secondi concessi all'app per partire

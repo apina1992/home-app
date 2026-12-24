@@ -1,6 +1,6 @@
 #!/bin/bash
 # Avvio automatico della Home App. Si lancia una volta sola, con l'ambiente Python attivo:
-#   bash ~/home-app/installa.sh
+#   bash ~/Documents/home-app/installa.sh
 set -euo pipefail
 CARTELLA="$(cd "$(dirname "$0")" && pwd)"
 

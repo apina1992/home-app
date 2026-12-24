@@ -16,31 +16,35 @@ Già presenti: gli script di borsa in `~/Documents/CodiciBanca` (cron alle 6 e a
 un `http.server` di prova sulla 8050.
 
 ## L'app
-- Dash, porta **8060**, in ascolto solo su IPv4 (`0.0.0.0`).
-- Codice in `~/home-app`, ambiente Python in `~/home-app/.venv`, dati in `~/home-app-data`.
-- Login: un utente e una password (dash-auth), scritti nel file `.env` sul Pi, mai su GitHub.
-- Avvio automatico con un servizio systemd. Per aggiornare: `git pull` e riavvio.
-- Da fuori si entra solo con WireGuard: nessuna porta aperta sul router.
+- Flask, porta **8060**, in ascolto solo su IPv4 (`0.0.0.0`).
+- Codice in `~/home-app`, dati in `~/home-app-data`.
+- Flask si installa con `sudo apt install python3-flask`. Si avvia con `python3 app.py`.
+- Nessun login: la apre chi è sul Wi-Fi di casa o nella VPN.
+- Da fuori si entra solo con WireGuard: l'app non va esposta sul router.
 
 ## Cartelle
 ```
 home-app/
-├── app.py          # avvia l'app, trova i moduli, crea la home
-├── assets/
-│   └── style.css   # tema scuro
-├── modules/
-│   └── nome_modulo/
-│       └── page.py # la pagina del modulo
-├── .env.example
-└── requirements.txt
+├── plan.md, architecture.md, prompt-settimanale.md
+├── app.py            # apre la porta, mostra la home, carica le sottoapp
+├── static/stile.css  # aspetto comune
+└── raspberry/        # una sottoapp
+    └── pagina.py
 ```
-Un modulo è una cartella in `modules/` con un file `page.py`. Se diventa grande, si divide in più file dentro la sua cartella.
 
-## Moduli indipendenti
-- `app.py` carica ogni modulo dentro un `try`: se un modulo ha un errore, viene saltato e la home lo mostra come "non disponibile".
-- Un modulo non usa mai il codice di un altro modulo.
-- Ogni modulo ha i suoi dati in `~/home-app-data/<modulo>/`.
-- I lavori pianificati (es. scaricare dati) restano script lanciati da cron, come oggi.
+## Sottoapp indipendenti
+Una sottoapp è una cartella con un file `pagina.py`, che contiene:
+- `TITOLO`: il nome mostrato nella home;
+- `bp`: un Blueprint di Flask con le sue pagine, raggiungibili su `/<cartella>/`;
+- `riassunto()`, facoltativa: una riga di testo da mostrare nella home.
 
-## Moduli presenti
-Nessuno, per ora.
+Regole:
+- Per aggiungerla o toglierla basta la cartella, poi si riavvia l'app.
+- Se non si carica, la home la mostra come "Non disponibile". Se si rompe una pagina, dà errore solo quella.
+- Non usa mai il codice di un'altra sottoapp. Per usare altri file della sua cartella: `from .altro import cosa`.
+- I suoi dati stanno in `~/home-app-data/<cartella>/`.
+- `riassunto()` deve essere veloce: chi scarica dati da internet lo fa con uno script lanciato da cron.
+- Limite: girano tutte nello stesso programma, quindi una che esaurisce la memoria può fermare anche le altre.
+
+## Sottoapp presenti
+- `raspberry`: temperatura, memoria e disco.

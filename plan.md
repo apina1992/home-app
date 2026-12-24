@@ -3,28 +3,28 @@
 > La memoria del progetto. Si legge prima del codice e si aggiorna a fine sessione.
 
 ## Obiettivo
-Un'app Dash sul Raspberry di casa che raccoglie in un solo posto le cose di casa.
+Un'app Flask sul Raspberry di casa che raccoglie in un solo posto le cose di casa.
 Si usa da telefono e tablet, anche da fuori con WireGuard. Cresce un pezzo alla volta.
 
 ## Regole
 - Una cosa alla volta, e sempre la soluzione **più semplice** che funziona.
-- Ogni link è un modulo a sé: se si rompe, il resto funziona.
+- Ogni sottoapp è una cartella a sé: se si rompe o si toglie, il resto funziona.
 - Il Raspberry è tutto per l'app, ma è piccolo: niente di pesante.
-- Mobile, tema scuro, in italiano.
+- Pensata per il telefono, in italiano.
+- La usiamo in due: niente login nell'app, si entra dal Wi-Fi di casa o con WireGuard.
 - I dati restano sul Raspberry, mai su GitHub.
 
 ## Prossimo passo
-**Giorno 1.**
+**Passo 2.**
 
 ## Roadmap
-Un giorno = una sessione = una pull request da provare sul Raspberry.
 
 **App base**
-1. **Home e moduli** ⏳: la home con i link e un modulo di prova; un modulo rotto non blocca l'app.
-2. **Sul Raspberry**: login, avvio automatico, un comando per aggiornare.
-3. **Aspetto**: tema scuro pensato per il telefono.
-4. **Modulo "Raspberry"**: temperatura, RAM, disco.
-5. **Dati**: come un modulo salva i suoi dati; istruzioni per creare un modulo nuovo.
+1. **Home e prima sottoapp** ✅: `app.py` e `raspberry/` (temperatura, memoria, disco).
+2. **Sul Raspberry** ⏳: prova dal telefono, avvio automatico, un comando per aggiornare.
+3. **Dati**: come una sottoapp salva i suoi dati, e il backup fuori dalla SD.
+4. **Impegni della famiglia**.
+5. **Aspetto**: si rifinisce quando ci sono i contenuti.
 
 **App di economia**
 
@@ -39,7 +39,7 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 
 ## Punti aperti
 - Nome dell'app.
-- Il report di borsa oggi come si guarda? (serve al giorno 6)
+- Il report di borsa oggi come si guarda? (serve al passo 6)
 - Spegnere desktop remoto e desktop grafico, se non servono, per liberare RAM.
 - `python3 -m http.server 8050` in `/tmp/prova`: sembra una prova, da spegnere.
 
@@ -53,3 +53,4 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 
 ## Registro
 - **2026-12-13**: Brainstorming, verifica del Raspberry (Fase 0 chiusa), roadmap semplificata.
+- **2026-12-24**: Si passa da Dash a Flask, senza login. Create la home e la sottoapp Raspberry.

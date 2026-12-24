@@ -66,12 +66,12 @@ Regole:
 - Tema scuro con accento giallo: colori e classi comuni in `static/stile.css`.
 - Nella home l'immagine è ferma in alto e i box, **uno per riga**, le scorrono sopra.
 - Le altre pagine iniziano con `<div class="sfondo"></div>`: sfondo fermo a tutto schermo, uguale per tutte.
-  Per usarne un altro: `style="--sfondo: url(/static/sfondi/nome.jpg); --taglio: 80%"` (il taglio è la parte visibile sul telefono).
 
 | Sfondo in `static/sfondi/` | Uso |
 |---|---|
 | `home.jpg` | home (tenuto solo il quadro più in alto) |
-| `pagine.jpg` | tutte le altre pagine, parte destra |
+| `pagine-telefono.jpg` | tutte le altre pagine, sul telefono |
+| `pagine.jpg` | tutte le altre pagine, su schermi larghi |
 | `casa.jpg`, `neutro-2.jpg` | di riserva |
 
 ## Sottoapp presenti

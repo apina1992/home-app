@@ -10,10 +10,13 @@ body { margin: 0 auto; max-width: 56rem; color: var(--testo); font: 1.0625rem/1.
        padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
 a { color: inherit; }
 
-/* Lo sfondo è fermo: la pagina gli scorre sopra. Se la pagina non ne sceglie uno
-   con --sfondo e --taglio, usa quello comune, parte destra. */
+/* Lo sfondo è fermo: la pagina gli scorre sopra. Sul telefono l'inquadratura si vede
+   sempre tutta, adattata allo schermo; su schermi larghi si usa l'immagine intera. */
 .sfondo { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none;
-          background: var(--sfondo, url(sfondi/pagine.jpg)) var(--taglio, 93%) center / cover no-repeat var(--fondo); }
+          background: url(sfondi/pagine-telefono.jpg) center / 100% 100% no-repeat var(--fondo); }
+@media (min-aspect-ratio: 3/4) {
+  .sfondo { background: url(sfondi/pagine.jpg) right center / cover no-repeat var(--fondo); }
+}
 /* Solo nella home: immagine in alto, ben in vista, che sfuma nel fondo scuro. */
 .sfondo.alto { background: linear-gradient(to bottom, transparent 55%, var(--fondo)) top / 100% 27rem no-repeat,
                            var(--sfondo) var(--taglio) top / auto 27rem no-repeat, var(--fondo); }

@@ -28,7 +28,7 @@ Il Raspberry non è collegato a Git: si porta uno zip a mano.
 
 1. Dal repository, dopo il commit, si crea lo zip (senza gli MD):
    `git archive --format=zip --prefix=home-app/ -o home-app-AAAA-MM-GG.zip HEAD -- . ':!*.md' ':!.gitignore'`
-2. Si carica lo zip su Google Drive, in `ProgettiClaude/Home App`: il Drive è visibile dal Raspberry. Si copia nella home del Pi e si ferma l'app.
+2. Si carica lo zip su Google Drive, nella cartella `Raspberry`: il Drive è visibile dal Raspberry. Si copia nella home del Pi e si ferma l'app.
 3. Si elimina `~/home-app-vecchia` e si rinomina `~/home-app` in `~/home-app-vecchia`.
 4. Si scompatta: `python3 -m zipfile -e ~/home-app-AAAA-MM-GG.zip ~`, poi si riavvia l'app.
 

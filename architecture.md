@@ -13,7 +13,7 @@
 | Pacchetti | dash, plotly e pandas funzionano (piwheels già attivo) |
 
 Già presenti: gli script di borsa in `~/Documents/CodiciBanca` (cron alle 6 e alle 9), desktop remoto sulla 3389,
-un `http.server` di prova sulla 8050.
+un `http.server` di prova sulla 8050 (dati i comandi per spegnerlo).
 
 ## L'app
 - Flask, porta **8060**, in ascolto solo su IPv4 (`0.0.0.0`).
@@ -24,12 +24,13 @@ un `http.server` di prova sulla 8050.
 - Da fuori si entra solo con WireGuard: l'app non va esposta sul router.
 
 ## Rilascio
-Il Raspberry non è collegato a Git: si porta uno zip a mano.
+Il Raspberry non è collegato a Git: si porta uno zip a mano. Versioni numerate: l'ultima è la **v6**, la prossima è la v7.
 
 1. Dal repository, dopo il commit, si crea lo zip (senza gli MD):
-   `git archive --format=zip --prefix=home-app/ -o home-app-AAAA-MM-GG.zip HEAD -- . ':!*.md' ':!.gitignore'`
-2. Si carica lo zip su Google Drive, nella cartella `Raspberry`: il Drive è visibile dal Raspberry. Si copia nella home del Pi.
-3. `bash ~/Documents/home-app/aggiorna.sh ~/home-app-AAAA-MM-GG.zip`
+   `git archive --format=zip --prefix=home-app/ -o home-app-vN.zip HEAD -- . ':!*.md' ':!.gitignore'`
+2. Si carica lo zip su Google Drive, nella cartella `Raspberry`. Dal Pi si scarica subito con
+   `rclone copy -P "drive:Raspberry/home-app-vN.zip" ~`
+3. `bash ~/Documents/home-app/aggiorna.sh ~/home-app-vN.zip`
 
 `aggiorna.sh` mette la versione attuale in `~/Documents/home-app-vecchia`, installa la nuova e controlla che la home risponda;
 se non risponde, rimette quella di prima. I dati sono in `~/home-app-data` e non si toccano.
@@ -52,6 +53,7 @@ home-app/
 └── raspberry/        # una sottoapp
     └── pagina.py
 ```
+Ogni cartella può avere una `scheda.md` con le decisioni sulla pagina: non finisce nello zip.
 
 ## Sottoapp indipendenti
 Una sottoapp è una cartella con un file `pagina.py`, che contiene:

@@ -10,20 +10,24 @@ body { margin: 0 auto; max-width: 56rem; color: var(--testo); font: 1.0625rem/1.
        padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
 a { color: inherit; }
 
-/* Testata: sul telefono l'immagine sta in alto e il testo sotto; su schermi larghi
-   il testo sta a sinistra, sulla parte scura. Ogni pagina sceglie l'immagine con --sfondo. */
-.testata { min-height: 21rem; display: flex; flex-direction: column;
-           padding: calc(.75rem + env(safe-area-inset-top)) 1.25rem 1.5rem;
-           background: linear-gradient(to bottom, transparent 9rem, var(--fondo) 15rem),
-                       var(--sfondo, none) 88% top / auto 16rem no-repeat; }
-.testata h1 { margin: auto 0 0; font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; }
-.testata p { margin: .5rem 0 0; color: var(--tenue); }
+/* Lo sfondo è fermo: la pagina gli scorre sopra. Se la pagina non ne sceglie uno
+   con --sfondo e --taglio, usa quello comune, parte destra. */
+.sfondo { position: fixed; inset: 0; height: 100lvh; z-index: -1; pointer-events: none;
+          background: var(--sfondo, url(sfondi/pagine.jpg)) var(--taglio, 93%) center / cover no-repeat var(--fondo); }
+/* Solo nella home: immagine in alto, ben in vista, che sfuma nel fondo scuro. */
+.sfondo.alto { background: linear-gradient(to bottom, transparent 55%, var(--fondo)) top / 100% 27rem no-repeat,
+                           var(--sfondo) var(--taglio) top / auto 27rem no-repeat, var(--fondo); }
+.testata { padding: calc(.75rem + env(safe-area-inset-top)) 1.25rem 1.5rem; }
+.home .testata { padding-top: 22rem; }
+.testata h1 { margin: .5rem 0 0; font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; }
+.testata p { margin: .5rem 0 0; }
+.testata { text-shadow: 0 1px 6px #000a; }
 .indietro { align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem;
             padding-right: 1rem; text-decoration: none; }
 
-/* Box: uno solo occupa tutta la riga, due o più si affiancano. */
-.griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; padding: 0 1rem; }
-.box { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 7.5rem;
+/* Box: sempre uno per riga. */
+.griglia { display: grid; gap: .75rem; padding: 0 1rem; }
+.box { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; min-height: 5.5rem;
        padding: 1rem; background: var(--box); border: 1px solid var(--bordo); border-radius: .375rem;
        text-decoration: none; overflow-wrap: anywhere; }
 .box strong { font-size: 1.1875rem; line-height: 1.2; }
@@ -35,7 +39,7 @@ a:focus-visible { outline: 2px solid var(--giallo); outline-offset: 2px; }
 .vuoto { padding: 0 1.25rem; color: var(--tenue); }
 
 @media (min-width: 40rem) {
-  .testata { min-height: 22rem; background: linear-gradient(to bottom, transparent 70%, var(--fondo)),
-             var(--sfondo, none) right center / cover; }
-  .testata h1 { max-width: 8em; font-size: 2.75rem; }
+  .testata h1 { font-size: 2.75rem; }
+  .sfondo.alto { background: linear-gradient(to bottom, transparent 40%, var(--fondo)) top / 100% 36rem no-repeat,
+                             var(--sfondo) center top / cover no-repeat, var(--fondo); }
 }

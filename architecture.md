@@ -64,14 +64,15 @@ Regole:
 ## Aspetto
 - Si progetta **sempre prima per il telefono**: si controlla a 320 e 390 pixel di larghezza.
 - Tema scuro con accento giallo: colori e classi comuni in `static/stile.css`.
-- Ogni pagina ha una `<header class="testata">` e sceglie l'immagine con `--sfondo`.
+- Nella home l'immagine è ferma in alto e i box, **uno per riga**, le scorrono sopra.
+- Le altre pagine iniziano con `<div class="sfondo"></div>`: sfondo fermo a tutto schermo, uguale per tutte.
+  Per usarne un altro: `style="--sfondo: url(/static/sfondi/nome.jpg); --taglio: 80%"` (il taglio è la parte visibile sul telefono).
 
-| Sfondo | Uso |
+| Sfondo in `static/sfondi/` | Uso |
 |---|---|
 | `home.jpg` | home (tenuto solo il quadro più in alto) |
-| `casa.jpg` | cose della casa |
-| `neutro-1.jpg` | Raspberry, Lavoro Futuro |
-| `neutro-2.jpg` | Analisi Mercato |
+| `pagine.jpg` | tutte le altre pagine, parte destra |
+| `casa.jpg`, `neutro-2.jpg` | di riserva |
 
 ## Sottoapp presenti
 - `raspberry`: stato generale, memoria, disco, temperatura, processore, tempo di accensione.

@@ -24,7 +24,9 @@ HOME = """<!doctype html>
 <meta name="theme-color" content="#161616">
 <title>Casa</title>
 <link rel="stylesheet" href="/static/stile.css">
-<header class="testata" style="--sfondo: url(/static/sfondi/home.jpg)">
+<body class="home">
+<div class="sfondo alto" style="--sfondo: url(/static/sfondi/home.jpg); --taglio: 84%"></div>
+<header class="testata">
   <h1>Benvenuti a casa</h1>
   <p>{{ oggi }}</p>
 </header>
@@ -39,6 +41,11 @@ HOME = """<!doctype html>
   <p class="vuoto">Non c'è ancora nessuna sottoapp.</p>
 {% endfor %}
 </main>
+<script>
+  // Il titolo svanisce scorrendo, così non copre il quadro.
+  const testata = document.querySelector(".testata");
+  addEventListener("scroll", () => { testata.style.opacity = Math.max(0, 1 - scrollY / 90); }, { passive: true });
+</script>
 </html>"""
 
 app = Flask(__name__)
@@ -92,7 +99,7 @@ def errore(_):
     return ('<!doctype html><html lang="it"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>Errore</title><link rel="stylesheet" href="/static/stile.css">'
-            '<header class="testata"><a class="indietro" href="/">← Home</a>'
+            '<div class="sfondo"></div><header class="testata"><a class="indietro" href="/">← Home</a>'
             '<h1>Questa pagina ha un problema</h1></header></html>'), 500
 
 

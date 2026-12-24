@@ -21,17 +21,18 @@ PAGINA = """<!doctype html>
 <title>Raspberry</title>
 <link rel="stylesheet" href="/static/stile.css">
 <style>
-  .misure { padding: 0 1.25rem; }
-  .misura { padding: 1rem 0; border-top: 1px solid var(--bordo); }
+  .misure { padding: 0 1rem; display: grid; gap: .625rem; }
+  .misura { padding: .75rem 1rem; background: #161616a6; border: 1px solid #ffffff1f; border-radius: .375rem; }
   .riga { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
   .riga b { font-size: 1.5rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .barra { height: .5rem; margin: .5rem 0; background: var(--bordo); border-radius: .25rem; overflow: hidden; }
+  .barra { height: .5rem; margin: .5rem 0; background: #ffffff2e; border-radius: .25rem; overflow: hidden; }
   .barra i { display: block; height: 100%; background: var(--giallo); }
-  .misura small { color: var(--tenue); font-size: .9375rem; }
+  .misura small { color: #d2d1c9; font-size: .9375rem; }
   .allarme b, .testata .allarme { color: var(--rosso); }
   .allarme .barra i { background: var(--rosso); }
 </style>
-<header class="testata" style="--sfondo: url(/static/sfondi/neutro-1.jpg)">
+<div class="sfondo"></div>
+<header class="testata">
   <a class="indietro" href="/">← Home</a>
   <h1>Raspberry</h1>
   <p{% if avvisi %} class="allarme"{% endif %}>{{ stato }}</p>

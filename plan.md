@@ -3,45 +3,47 @@
 > La memoria del progetto. Si legge prima del codice e si aggiorna a fine sessione.
 
 ## Obiettivo
-Un'app Dash sul Raspberry di casa che raccoglie in un solo posto le cose di casa.
+Un'app Flask sul Raspberry di casa che raccoglie in un solo posto le cose di casa.
 Si usa da telefono e tablet, anche da fuori con WireGuard. Cresce un pezzo alla volta.
 
 ## Regole
-- Una cosa alla volta, e sempre la soluzione **più semplice** che funziona.
-- Ogni link è un modulo a sé: se si rompe, il resto funziona.
+- Una cosa alla volta, sempre la soluzione **più semplice** che funziona.
+- Ogni sottoapp è una cartella a sé: se si rompe o si toglie, il resto funziona.
 - Il Raspberry è tutto per l'app, ma è piccolo: niente di pesante.
-- Mobile, tema scuro, in italiano.
+- Pensata per il telefono, in italiano.
+- La usiamo in due: niente login nell'app, si entra dal Wi-Fi di casa o con WireGuard.
 - I dati restano sul Raspberry, mai su GitHub.
 
+## Pagina aperta
+**Lavoro Futuro** (`lavoro_futuro/scheda.md`)
+
 ## Prossimo passo
-**Giorno 1.**
+Decidere insieme cosa mostra la pagina e quando si può dire finita. Poi la prima versione semplice.
 
-## Roadmap
-Un giorno = una sessione = una pull request da provare sul Raspberry.
+## Come si lavora
+- Una sessione ogni giovedì alle 11:10, con le istruzioni di `prompt-settimanale.md`. Un solo passo per sessione.
+- **Una pagina aperta alla volta**: la sceglie l'utente e si finisce prima di aprirne un'altra. È finita quando lo dice l'utente.
+- Ogni pagina ha una `scheda.md` nella sua cartella: cosa mostra, da dove prende i dati, quando è finita, decisioni prese.
+- Ogni passo: pull request su Git, zip su Drive, prova sul Raspberry, approvazione. In `main` c'è solo ciò che funziona sul Pi.
 
-**App base**
-1. **Home e moduli** ⏳: la home con i link e un modulo di prova; un modulo rotto non blocca l'app.
-2. **Sul Raspberry**: login, avvio automatico, un comando per aggiornare.
-3. **Aspetto**: tema scuro pensato per il telefono.
-4. **Modulo "Raspberry"**: temperatura, RAM, disco.
-5. **Dati**: come un modulo salva i suoi dati; istruzioni per creare un modulo nuovo.
+## Fatto
+- **Base**: home, vista telefono e vista PC, servizio sempre acceso, aggiornamento da zip (`aggiorna.sh`, ancora da usare la prima volta sul Pi).
+- **Raspberry**: stato, memoria, disco, temperatura, processore.
 
-**App di economia**
+## Pagine da fare
+L'ordine lo sceglie l'utente.
+- **Casa**: contenuti da decidere.
+- **Analisi Mercato**: può riusare gli script di borsa di `~/Documents/CodiciBanca` e il report di oggi; alla fine si spengono le vecchie righe di crontab.
 
-6. **Trasloco**: codice di `~/Documents/CodiciBanca` nel repository, dati nella nuova cartella.
-7. **Report nell'app**: il report di borsa come pagina dell'app.
-8. **Spegnere il vecchio**: via le righe da crontab, si migliora quello che serve.
-
-**Poi**: cose nuove, scelte insieme.
+La prima pagina che salva dati definisce anche dove stanno (`~/home-app-data/<cartella>/`) e il backup fuori dalla SD.
 
 ## Idee per dopo
 Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, forse libri e film.
 
 ## Punti aperti
 - Nome dell'app.
-- Il report di borsa oggi come si guarda? (serve al giorno 6)
+- Il report di borsa oggi come si guarda? (serve per Analisi Mercato)
 - Spegnere desktop remoto e desktop grafico, se non servono, per liberare RAM.
-- `python3 -m http.server 8050` in `/tmp/prova`: sembra una prova, da spegnere.
 
 ## Hardware
 | Cosa | Stato |
@@ -53,3 +55,10 @@ Finanze personali, calendario, meteo e sensori, consumi, robot e dispositivi, fo
 
 ## Registro
 - **2026-12-13**: Brainstorming, verifica del Raspberry (Fase 0 chiusa), roadmap semplificata.
+- **2026-12-24**: Si passa da Dash a Flask, senza login. Create la home e la sottoapp Raspberry.
+- **2026-12-24**: Il Raspberry non si collega a Git: i rilasci si fanno con uno zip.
+- **2026-12-24**: L'app gira sul Raspberry. Nuovo aspetto con box e sfondi, statistiche complete nella sottoapp Raspberry.
+- **2026-12-24**: Vista telefono (predefinita) e vista PC, con un pulsante per passare dall'una all'altra.
+- **2026-12-24**: Pronti avvio automatico e aggiornamento con un comando.
+- **2026-12-24**: v6 installata sul Raspberry, servizio attivo. Lo zip si scarica subito con `rclone copy -P "drive:Raspberry/NOME.zip" ~`.
+- **2026-12-24**: Decisi il metodo di lavoro e la prossima pagina, Lavoro Futuro.
